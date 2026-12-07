@@ -4,7 +4,7 @@ import 'package:biluca_financas/app/accountability_table/widgets/accountability_
 import 'package:biluca_financas/core/accountability/models/accountability_entry_request.dart';
 import 'package:biluca_financas/core/accountability/models/accountability_identification.dart';
 import 'package:biluca_financas/core/accountability/services/accountability_repo.dart';
-import 'package:biluca_financas/core/accountability/validators/real_input_formatter.dart';
+import 'package:biluca_financas/common/ui/forms/real_input_formatter.dart';
 import 'package:biluca_financas/core/accountability_identification_prediction/service/accountability_identification_prediction_service.dart';
 import 'package:biluca_financas/common/ui/base_dialog.dart';
 import 'package:biluca_financas/common/ui/forms/data_picker_field.dart';

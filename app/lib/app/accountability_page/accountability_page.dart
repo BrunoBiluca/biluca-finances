@@ -10,7 +10,7 @@ import 'package:biluca_financas/core/accountability/bloc/accountability_events.d
 import 'package:biluca_financas/core/accountability/bloc/accountability_states.dart';
 import 'package:biluca_financas/core/accountability/models/accountability_entry_filter.dart';
 import 'package:biluca_financas/core/accountability/models/accountability_entry_request.dart';
-import 'package:biluca_financas/core/accountability/validators/real_input_formatter.dart';
+import 'package:biluca_financas/common/ui/forms/real_input_formatter.dart';
 import 'package:biluca_financas/core/accountability_import/services/accountability_import_service.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';

@@ -27,7 +27,17 @@ A barra lateral SHALL expor, nos estados aberto e recolhido, o título da págin
 
 ### Requirement: Rotular o agrupamento de navegação
 
-A barra lateral SHALL expor o agrupamento de páginas como área de navegação rotulada, sem depender de texto abreviado ou decorativo no lugar do rótulo.
+A barra lateral SHALL expor o agrupamento de páginas como área de navegação rotulada, sem depender de texto abreviado ou decorativo no lugar do rótulo. Quando aberta, SHALL organizar as páginas nas seções Contabilidade e Investimentos e exibir Configurações, com os rótulos das seções não navegáveis e uma divisão visual entre elas. A ordem dos itens SHALL corresponder à especificada no cenário abaixo.
+
+#### Scenario: Barra aberta mostra a ordem e as seções
+
+- **WHEN** a barra lateral está aberta
+- **THEN** os itens aparecem na ordem Home, rótulo Contabilidade, Relatório do mês, Relatório anual, Prestação de contas, Identificações, rótulo Investimentos, Relatório de Investimentos, Controle de Investimentos e Configurações, com uma divisão visual entre as seções Contabilidade e Investimentos
+
+#### Scenario: Rótulos das seções não navegam
+
+- **WHEN** a pessoa seleciona ou percorre o rótulo Contabilidade ou Investimentos
+- **THEN** o rótulo não funciona como item de navegação nem altera a rota atual
 
 #### Scenario: Barra recolhida mantém o rótulo do agrupamento
 

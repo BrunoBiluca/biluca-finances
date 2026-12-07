@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 class DatePickerField extends StatefulWidget {
   final DateTime current;
   final Function(DateTime?) onSelected;
-  const DatePickerField({super.key, required this.onSelected, required this.current});
+  const DatePickerField(
+      {super.key, required this.onSelected, required this.current});
 
   @override
   State<DatePickerField> createState() => _DatePickerFieldState();
@@ -35,20 +36,20 @@ class _DatePickerFieldState extends State<DatePickerField> {
 
         widget.onSelected(date);
       },
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 20,
+        runSpacing: 4,
         children: [
           Icon(
             Icons.calendar_month,
             color: style?.color,
           ),
-          const SizedBox(width: 20),
           Text(
             'Data de entrada',
             style: Theme.of(context).textTheme.labelLarge,
           ),
-          const SizedBox(width: 20),
           Text(
             Formatter.date(widget.current),
           ),

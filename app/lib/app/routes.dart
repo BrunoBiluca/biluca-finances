@@ -2,6 +2,8 @@ import 'package:biluca_financas/app/accountability_identifications/accountabilit
 import 'package:biluca_financas/app/accountability_page/accountability_page.dart';
 import 'package:biluca_financas/app/app_layout/app_layout.dart';
 import 'package:biluca_financas/app/home/home.dart';
+import 'package:biluca_financas/app/investments_control/investments_control_page.dart';
+import 'package:biluca_financas/app/investments_report/investments_report_page.dart';
 import 'package:biluca_financas/app/navigator_key.dart';
 import 'package:biluca_financas/app/settings/settings_page.dart';
 import 'package:biluca_financas/app/accountability_monthly_report/monthly_report.dart';
@@ -39,6 +41,14 @@ GoRouter routes() {
           GoRoute(
             path: '/yearly-report',
             builder: (context, state) => const YearlyReport(),
+          ),
+          GoRoute(
+            path: '/investments-report',
+            builder: (context, state) => const InvestmentsReportPage(),
+          ),
+          GoRoute(
+            path: '/investments-control',
+            builder: (context, state) => const InvestmentsControlPage(),
           ),
           GoRoute(
             path: '/settings',

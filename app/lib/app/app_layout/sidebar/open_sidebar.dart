@@ -34,10 +34,14 @@ class OpenSidebar extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
               child: Text(
                 appVersion,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
           ),
@@ -56,52 +60,100 @@ class OpenSidebar extends StatelessWidget {
           ],
         ),
         Expanded(
-          child: ListView.separated(
+          child: ListView(
             shrinkWrap: true,
-            itemCount: pages.length,
-            separatorBuilder: (context, index) => SizedBox(height: 8),
-            itemBuilder: (context, index) => buildItem(context, index),
+            children: buildNavigationItems(context),
           ),
         ),
       ],
     );
   }
 
-  Widget buildItem(BuildContext context, int index) {
-    var page = pages[index];
-    final isSelected = index == selectedPage;
+  List<Widget> buildNavigationItems(BuildContext context) {
+    final items = <Widget>[];
+    for (var index = 0; index < pages.length; index++) {
+      final page = pages[index];
+      final previousSection = index == 0 ? null : pages[index - 1].section;
+      final startsSection =
+          page.section != null && page.section != previousSection;
 
-    return Tooltip(
-      message: page.title,
-      excludeFromSemantics: true,
-      child: Semantics(
-        label: page.title,
-        button: true,
-        selected: isSelected,
-        onTap: () => onSelectPage(index),
-        child: ExcludeSemantics(
-          child: ListTile(
-            selected: isSelected,
-            selectedColor: Theme.of(context).textTheme.bodyLarge?.color,
-            selectedTileColor: context.appColors.sidebarHighlightBackground,
-            minTileHeight: 56,
-            leading: DecoratedBox(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: context.appColors.sidebarHighlightBackground,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Icon(
-                  page.icon,
-                  color: page.color,
-                ),
+      if (items.isNotEmpty) {
+        items.add(
+          startsSection ? const Divider(height: 16) : const SizedBox(height: 8),
+        );
+      }
+
+      if (startsSection) {
+        items.add(
+          Padding(
+            padding: const EdgeInsets.only(left: 16, bottom: 4),
+            child: Semantics(
+              container: true,
+              header: true,
+              child: Text(
+                page.section!,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
               ),
             ),
-            title: Text(page.title),
-            titleTextStyle: Theme.of(context).textTheme.bodyLarge,
-            onTap: () => onSelectPage(index),
           ),
+        );
+        items.add(const SizedBox(height: 4));
+      }
+      items.add(
+        OpenSidebarItem(
+          page: page,
+          isSelected: index == selectedPage,
+          onTap: () => onSelectPage(index),
+        ),
+      );
+    }
+    return items;
+  }
+}
+
+class OpenSidebarItem extends StatelessWidget {
+  final SidebarPage page;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const OpenSidebarItem({
+    super.key,
+    required this.page,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: page.title,
+      button: true,
+      selected: isSelected,
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: ListTile(
+          selected: isSelected,
+          selectedColor: Theme.of(context).textTheme.bodyLarge?.color,
+          selectedTileColor: context.appColors.sidebarHighlightBackground,
+          minTileHeight: 56,
+          leading: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: context.appColors.sidebarHighlightBackground,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Icon(
+                page.icon,
+                color: page.color,
+              ),
+            ),
+          ),
+          title: Text(page.title),
+          titleTextStyle: Theme.of(context).textTheme.bodyLarge,
+          onTap: onTap,
         ),
       ),
     );

@@ -1,0 +1,1102 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-bright": "#353943", "surface-container-high": "#262a34", "primary-fixed": "#c4e7ff", "secondary-fixed-dim": "#4edea3", "on-surface-variant": "#bdc8d1", "surface-container": "#1c1f29", "primary": "#8ed5ff", "on-primary-fixed-variant": "#004c69", "tertiary-fixed-dim": "#ffb2b7", "on-tertiary": "#67001b", "on-surface": "#dfe2ef", "secondary-container": "#00a572", "tertiary": "#ffbcbf", "on-primary-fixed": "#001e2c", "on-tertiary-container": "#8c0028", "primary-fixed-dim": "#7bd0ff", "on-primary-container": "#004965", "on-secondary": "#003824", "on-error-container": "#ffdad6", "surface-container-low": "#181b25", "secondary-fixed": "#6ffbbe", "error": "#ffb4ab", "secondary": "#4edea3", "primary-container": "#38bdf8", "inverse-primary": "#00668a", "error-container": "#93000a", "tertiary-container": "#ff929a", "outline-variant": "#3e484f", "inverse-surface": "#dfe2ef", "on-tertiary-fixed-variant": "#92002a", "on-primary": "#00354a", "surface-variant": "#31353f", "on-background": "#dfe2ef", "outline": "#87929a", "surface": "#0f131c", "on-tertiary-fixed": "#40000d", "on-secondary-fixed-variant": "#005236", "inverse-on-surface": "#2c303a", "surface-container-lowest": "#0a0e17", "surface-tint": "#7bd0ff", "on-error": "#690005", "surface-dim": "#0f131c", "surface-container-highest": "#31353f", "on-secondary-fixed": "#002113", "background": "#0f131c", "tertiary-fixed": "#ffdadb", "on-secondary-container": "#00311f" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": {}, "fontFamily": { "headline": [ "Geist" ], "display": [ "Geist" ], "body": [ "Inter" ], "label": [ "JetBrains Mono" ] }, "fontSize": {} } } };</script><meta content="web_dashboard" name="shell-type"></head><body class="bg-background font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex flex-col"><div class="px-6 pt-6 pb-4 flex items-center justify-between gap-2"><div class="flex items-center gap-2 overflow-hidden"><img alt="Biluca Finanças Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xtk9uEPPjRjmh5o32jo-ctnwVVpilpbglaYpUha-n84bLuLzPdwNcE2CuwIgraQWrk_Rnzzjs-6DJPCqYTxZczR8O9qnRNt8kJzxQdBDjgE-LZixDho8Cz5Bm4qBB20GZev-8bmQy_TObm5DV6ty4_ZnXLlVEgpgs60JZGCDQ_5WO9R0mj8Fsmb0pFKY4ZsLX46ONIAJurWgUj_idTJHZAyN4y0Ji4pU2bYNfKmxyCwK_XB-aCVlG1ZA"><span class="font-headline font-semibold text-base text-on-surface tracking-tight truncate">Biluca Finanças</span></div><span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-body text-[11px] font-semibold tracking-wide uppercase">v2.4</span></div><div class="px-6 pt-4 pb-1"><span class="text-on-surface-variant font-body text-[11px] uppercase tracking-wider font-semibold">Navegação</span></div><nav class="flex flex-col gap-1 px-2 mt-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a class="flex items-center px-3 py-2.5 rounded-lg text-on-surface-variant font-body text-sm hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="visao-geral" href="#">Visão Geral</a><a class="flex items-center px-3 py-2.5 rounded-lg text-on-surface-variant font-body text-sm hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="prestacao-de-contas" href="#">Prestação de Contas</a><a class="flex items-center px-3 py-2.5 rounded-lg text-on-surface-variant font-body text-sm hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="relatorio-do-mes" href="#">Relatório do Mês</a><a class="flex items-center px-3 py-2.5 rounded-lg text-on-surface-variant font-body text-sm hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="relatorio-anual" href="#">Relatório Anual</a><a class="flex items-center px-3 py-2.5 rounded-lg text-on-surface-variant font-body text-sm hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="relatorio-de-investimentos" href="#">Relatório de Investimentos</a><a aria-current="page" class="flex items-center px-3 py-2.5 transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm" data-path="controle-de-investimentos" href="#">Controle de Investimentos</a><a class="flex items-center px-3 py-2.5 rounded-lg text-on-surface-variant font-body text-sm hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="identificacoes-e-categorias" href="#">Identificações &amp; Categorias</a></nav></div><div class="p-2 m-2 rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2 overflow-hidden"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col truncate"><span class="font-body text-sm font-medium text-on-surface truncate">Usuário Pessoal</span><span class="font-body text-xs text-secondary font-medium">Plano Pro</span></div></div><a aria-label="Configurações" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="configuracoes" href="#"><span class="material-symbols-outlined text-[20px]">settings</span></a></div></aside><div class="pl-[260px] min-h-screen flex flex-col"><header class="fixed top-0 left-[260px] right-0 z-40 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.08)]"></header><main class="w-full pt-16 px-8 pb-8 flex-1"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow -->
+<div class="relative w-full">
+<div class="absolute -top-12 left-1/4 w-96 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -top-10 right-1/4 w-80 h-40 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+</div>
+<!-- Main Top Header -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8">
+<div class="flex flex-col gap-1.5 max-w-2xl">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label text-[11px] font-semibold tracking-wide uppercase">
+          Módulo Patrimonial
+        </span>
+<span class="text-outline text-xs">•</span>
+<span class="text-on-surface-variant font-label text-xs">Setembro / 2026</span>
+</div>
+<h1 class="font-headline text-3xl font-bold tracking-tight text-on-surface">
+        Controle de Investimentos
+      </h1>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+        Gerencie a carteira de ativos, posições patrimoniais, aportes, resgates e acompanhe o histórico detalhado de cada investimento com sincronização analítica.
+      </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-sm font-medium transition-all shadow-sm active:scale-[0.98]" onclick="openNewAssetModal()">
+<span class="material-symbols-outlined text-[19px] text-primary">add_circle</span>
+<span>Novo Ativo</span>
+</button>
+<button class="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-container via-primary to-primary-fixed text-on-primary-fixed font-headline font-semibold text-sm shadow-[0_4px_16px_rgba(56,189,248,0.25)] hover:shadow-[0_6px_22px_rgba(56,189,248,0.38)] hover:brightness-105 transition-all active:scale-[0.98]" onclick="openBatchModal()">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span>Criar novas entradas</span>
+</button>
+</div>
+</div>
+<!-- Metric Snapshot Bar -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+<!-- Metric 1: Custódia -->
+<div class="p-5 rounded-xl bg-surface-container-low shadow-sm flex items-center justify-between relative overflow-hidden group">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-primary/40 rounded-r-xl"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-wider">Total Sob Custódia</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 152.420,00</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label">+R$ 4.280,00 este mês</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">account_balance</span>
+</div>
+</div>
+<!-- Metric 2: Proventos -->
+<div class="p-5 rounded-xl bg-surface-container-low shadow-sm flex items-center justify-between relative overflow-hidden group">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-secondary/40 rounded-r-xl"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-wider">Proventos no Mês</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 500,50</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary text-[11px] font-label font-semibold">+12% vs ago</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[15px] text-secondary">payments</span>
+<span>FIIs (R$ 380,20) e Ações (R$ 120,30)</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-secondary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">savings</span>
+</div>
+</div>
+<!-- Metric 3: Rendimento Médio -->
+<div class="p-5 rounded-xl bg-surface-container-low shadow-sm flex items-center justify-between relative overflow-hidden group">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-primary/40 rounded-r-xl"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-wider">Rendimento Médio 12m</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-secondary tabular-nums">+18,4%</span>
+<span class="text-xs text-on-surface-variant font-label">CDI: +11,75%</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-xs text-primary font-medium">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>Alfa de +6,65% sobre o benchmark</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">insights</span>
+</div>
+</div>
+</div>
+<!-- Filters & Tabs Bar -->
+<div class="flex flex-col items-stretch justify-between gap-4 p-3 rounded-2xl bg-surface-container-low mb-6"><!-- Row 1: Tabs Group -->
+<div class="flex items-center justify-between w-full pb-3 border-b border-surface-bright/20">
+  <div class="flex items-center gap-1.5 p-1 bg-surface-container rounded-xl overflow-x-auto">
+    <button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container font-headline font-semibold text-xs shadow-sm transition-all whitespace-nowrap">
+      <span>Investimentos Ativos</span>
+      <span class="px-1.5 py-0.5 rounded-full bg-on-primary-container/20 text-on-primary-container text-[11px] font-label font-bold">8 ativos</span>
+    </button>
+    <button class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body text-xs font-medium transition-all whitespace-nowrap">
+      <span>Todos os investimentos</span>
+      <span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-label font-semibold">11</span>
+    </button>
+    <button class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body text-xs font-medium transition-all whitespace-nowrap">
+      <span>Descontinuados</span>
+      <span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[11px] font-label font-semibold">3</span>
+    </button>
+  </div>
+</div>
+<!-- Row 2: Search Input & Category Filter Dropdown -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full pt-1">
+  <div class="relative flex-1">
+    <span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">search</span>
+    <input class="w-full bg-surface-container text-on-surface text-xs rounded-xl pl-9 pr-3.5 py-2.5 placeholder:text-outline/70 focus:outline-none focus:ring-1 focus:ring-primary font-body" placeholder="Buscar por nome, código ou emissor..." type="text">
+  </div>
+  <div class="flex items-center gap-1.5 bg-surface-container px-3.5 py-2.5 rounded-xl text-xs text-on-surface font-body shrink-0 cursor-pointer hover:bg-surface-container-high transition-colors">
+    <span class="material-symbols-outlined text-[17px] text-on-surface-variant">tune</span>
+    <span class="text-on-surface-variant">Classe:</span>
+    <span class="font-medium">Todas as classes</span>
+    <span class="material-symbols-outlined text-[16px] text-outline ml-1">expand_more</span>
+  </div>
+</div></div>
+<!-- Investment Cards Grid (8 Actives) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+<!-- Card 1: Tesouro IPCA+ 2029 -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-container hover:bg-surface-container-high/90 transition-all duration-200 shadow-sm group">
+<div>
+<!-- Card Top Bar -->
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-primary/10 text-primary font-label text-[10px] font-semibold uppercase">Renda Fixa</span>
+<span class="flex items-center gap-1 text-[11px] font-label font-medium text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Ativo
+              </span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface truncate group-hover:text-primary transition-colors">Tesouro IPCA+ 2029</h3>
+<span class="font-body text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">event</span>
+              Vencimento: 15/05/2029
+            </span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+</div>
+<!-- Position Balance -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1 mb-4">
+<span class="font-label text-[11px] text-on-surface-variant uppercase tracking-wider">Posição Atual</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 28.450,00</span>
+<span class="text-xs font-label text-secondary font-medium">+1,12% no mês</span>
+</div>
+</div>
+<!-- Recent Entry Stats -->
+<div class="space-y-2 mb-4 text-xs font-body">
+<div class="flex items-center justify-between text-on-surface-variant py-1 border-b border-surface-bright/20">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">sync_alt</span>
+              Última Entrada (Aporte)
+            </span>
+<span class="font-label font-medium text-on-surface tabular-nums">+ R$ 2.200,00</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+              Última Atualização
+            </span>
+<span class="font-label text-on-surface-variant text-[11px]">05/09/2026</span>
+</div>
+</div>
+<!-- Yield Badges / Performance -->
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 3 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+2,85%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 12 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+14,67%</span>
+</div>
+</div>
+</div>
+<!-- Card Action Footer -->
+<div class="pt-3 border-t border-surface-bright/20 flex items-center justify-between">
+<span class="text-[11px] font-body text-outline">Sem proventos periódicos</span>
+<button class="flex items-center gap-1 text-xs font-headline font-semibold text-primary hover:text-primary-fixed transition-colors" onclick="openHistoryDrawer('Tesouro IPCA+ 2029', 'Renda Fixa', 'R$ 28.450,00', '15/05/2029')">
+<span>Ver histórico</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: CSHG Logística (HGLG11) -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-container hover:bg-surface-container-high/90 transition-all duration-200 shadow-sm group">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-secondary/10 text-secondary font-label text-[10px] font-semibold uppercase">FIIs</span>
+<span class="flex items-center gap-1 text-[11px] font-label font-medium text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Ativo
+              </span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface truncate group-hover:text-primary transition-colors">CSHG Logística (HGLG11)</h3>
+<span class="font-body text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">all_inclusive</span>
+              Vencimento: Indeterminado
+            </span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1 mb-4">
+<span class="font-label text-[11px] text-on-surface-variant uppercase tracking-wider">Posição Atual</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 34.120,00</span>
+<span class="text-xs font-label text-secondary font-medium">210 cotas</span>
+</div>
+</div>
+<div class="space-y-2 mb-4 text-xs font-body">
+<div class="flex items-center justify-between text-on-surface-variant py-1 border-b border-surface-bright/20">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">sync_alt</span>
+              Última Entrada (Aporte)
+            </span>
+<span class="font-label font-medium text-on-surface tabular-nums">+ R$ 1.630,00</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+              Última Atualização
+            </span>
+<span class="font-label text-on-surface-variant text-[11px]">04/09/2026</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 3 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+4,12%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 12 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+18,17%</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-bright/20 flex items-center justify-between">
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary/10 text-secondary text-[11px] font-label font-semibold">
+<span class="material-symbols-outlined text-[14px]">paid</span>
+<span>Proventos: R$ 231,00</span>
+</div>
+<button class="flex items-center gap-1 text-xs font-headline font-semibold text-primary hover:text-primary-fixed transition-colors" onclick="openHistoryDrawer('CSHG Logística (HGLG11)', 'FIIs', 'R$ 34.120,00', 'Indeterminado')">
+<span>Ver histórico</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Banco do Brasil (BBAS3) -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-container hover:bg-surface-container-high/90 transition-all duration-200 shadow-sm group">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-primary-fixed/20 text-primary font-label text-[10px] font-semibold uppercase">Ações B3</span>
+<span class="flex items-center gap-1 text-[11px] font-label font-medium text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Ativo
+              </span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface truncate group-hover:text-primary transition-colors">Banco do Brasil (BBAS3)</h3>
+<span class="font-body text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">all_inclusive</span>
+              Vencimento: Indeterminado
+            </span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">show_chart</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1 mb-4">
+<span class="font-label text-[11px] text-on-surface-variant uppercase tracking-wider">Posição Atual</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 22.800,00</span>
+<span class="text-xs font-label text-secondary font-medium">800 ações</span>
+</div>
+</div>
+<div class="space-y-2 mb-4 text-xs font-body">
+<div class="flex items-center justify-between text-on-surface-variant py-1 border-b border-surface-bright/20">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">sync_alt</span>
+              Última Entrada (Aporte)
+            </span>
+<span class="font-label font-medium text-on-surface tabular-nums">+ R$ 0,00</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+              Última Atualização
+            </span>
+<span class="font-label text-on-surface-variant text-[11px]">01/09/2026</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 3 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+6,40%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 12 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+24,80%</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-bright/20 flex items-center justify-between">
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary/10 text-secondary text-[11px] font-label font-semibold">
+<span class="material-symbols-outlined text-[14px]">paid</span>
+<span>Proventos: R$ 120,30</span>
+</div>
+<button class="flex items-center gap-1 text-xs font-headline font-semibold text-primary hover:text-primary-fixed transition-colors" onclick="openHistoryDrawer('Banco do Brasil (BBAS3)', 'Ações B3', 'R$ 22.800,00', 'Indeterminado')">
+<span>Ver histórico</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Kinea Rendimentos (KNCR11) -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-container hover:bg-surface-container-high/90 transition-all duration-200 shadow-sm group">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-secondary/10 text-secondary font-label text-[10px] font-semibold uppercase">FIIs (Papel)</span>
+<span class="flex items-center gap-1 text-[11px] font-label font-medium text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Ativo
+              </span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface truncate group-hover:text-primary transition-colors">Kinea Rendimentos (KNCR11)</h3>
+<span class="font-body text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">all_inclusive</span>
+              Vencimento: Indeterminado
+            </span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1 mb-4">
+<span class="font-label text-[11px] text-on-surface-variant uppercase tracking-wider">Posição Atual</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 15.600,00</span>
+<span class="text-xs font-label text-secondary font-medium">150 cotas</span>
+</div>
+</div>
+<div class="space-y-2 mb-4 text-xs font-body">
+<div class="flex items-center justify-between text-on-surface-variant py-1 border-b border-surface-bright/20">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">sync_alt</span>
+              Última Entrada (Aporte)
+            </span>
+<span class="font-label font-medium text-on-surface tabular-nums">+ R$ 515,00</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+              Última Atualização
+            </span>
+<span class="font-label text-on-surface-variant text-[11px]">02/09/2026</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 3 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+3,20%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 12 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+13,90%</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-bright/20 flex items-center justify-between">
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary/10 text-secondary text-[11px] font-label font-semibold">
+<span class="material-symbols-outlined text-[14px]">paid</span>
+<span>Proventos: R$ 149,20</span>
+</div>
+<button class="flex items-center gap-1 text-xs font-headline font-semibold text-primary hover:text-primary-fixed transition-colors" onclick="openHistoryDrawer('Kinea Rendimentos (KNCR11)', 'FIIs', 'R$ 15.600,00', 'Indeterminado')">
+<span>Ver histórico</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 5: Bitcoin (BTC) -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-container hover:bg-surface-container-high/90 transition-all duration-200 shadow-sm group">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-tertiary/10 text-tertiary font-label text-[10px] font-semibold uppercase">Criptoativo</span>
+<span class="flex items-center gap-1 text-[11px] font-label font-medium text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Ativo
+              </span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface truncate group-hover:text-primary transition-colors">Bitcoin (BTC)</h3>
+<span class="font-body text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">flash_on</span>
+              Liquidez Imediata
+            </span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[20px]">currency_bitcoin</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1 mb-4">
+<span class="font-label text-[11px] text-on-surface-variant uppercase tracking-wider">Posição Atual</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 19.350,00</span>
+<span class="text-xs font-label text-outline font-medium">0.052 BTC</span>
+</div>
+</div>
+<div class="space-y-2 mb-4 text-xs font-body">
+<div class="flex items-center justify-between text-on-surface-variant py-1 border-b border-surface-bright/20">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">sync_alt</span>
+              Última Entrada (Aporte)
+            </span>
+<span class="font-label font-medium text-on-surface tabular-nums">+ R$ 600,00</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+              Última Atualização
+            </span>
+<span class="font-label text-on-surface-variant text-[11px]">06/09/2026</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 3 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+7,80%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 12 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+35,56%</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-bright/20 flex items-center justify-between">
+<span class="text-[11px] font-body text-outline">Não paga proventos</span>
+<button class="flex items-center gap-1 text-xs font-headline font-semibold text-primary hover:text-primary-fixed transition-colors" onclick="openHistoryDrawer('Bitcoin (BTC)', 'Cripto', 'R$ 19.350,00', 'Sem vencimento')">
+<span>Ver histórico</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 6: CDB Banco Inter 110% CDI -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-container hover:bg-surface-container-high/90 transition-all duration-200 shadow-sm group">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-primary/10 text-primary font-label text-[10px] font-semibold uppercase">Renda Fixa</span>
+<span class="flex items-center gap-1 text-[11px] font-label font-medium text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Ativo
+              </span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface truncate group-hover:text-primary transition-colors">CDB Banco Inter 110% CDI</h3>
+<span class="font-body text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">water_drop</span>
+              Liquidez Diária
+            </span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1 mb-4">
+<span class="font-label text-[11px] text-on-surface-variant uppercase tracking-wider">Posição Atual</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 16.500,00</span>
+<span class="text-xs font-label text-secondary font-medium">Reserva Estratégica</span>
+</div>
+</div>
+<div class="space-y-2 mb-4 text-xs font-body">
+<div class="flex items-center justify-between text-on-surface-variant py-1 border-b border-surface-bright/20">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">sync_alt</span>
+              Última Entrada (Aporte)
+            </span>
+<span class="font-label font-medium text-on-surface tabular-nums">+ R$ 500,00</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+              Última Atualização
+            </span>
+<span class="font-label text-on-surface-variant text-[11px]">03/09/2026</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 3 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+3,15%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 12 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+12,92%</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-bright/20 flex items-center justify-between">
+<span class="text-[11px] font-body text-outline">Garantia FGC ativa</span>
+<button class="flex items-center gap-1 text-xs font-headline font-semibold text-primary hover:text-primary-fixed transition-colors" onclick="openHistoryDrawer('CDB Banco Inter 110% CDI', 'Renda Fixa', 'R$ 16.500,00', 'Liquidez Diária')">
+<span>Ver histórico</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 7: Apple Inc. (AAPL34) -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-container hover:bg-surface-container-high/90 transition-all duration-200 shadow-sm group">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-primary-fixed-dim/20 text-primary-fixed font-label text-[10px] font-semibold uppercase">BDR / Exterior</span>
+<span class="flex items-center gap-1 text-[11px] font-label font-medium text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Ativo
+              </span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface truncate group-hover:text-primary transition-colors">Apple Inc. (AAPL34)</h3>
+<span class="font-body text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">language</span>
+              Exposição Dólar (USD)
+            </span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 text-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1 mb-4">
+<span class="font-label text-[11px] text-on-surface-variant uppercase tracking-wider">Posição Atual</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 8.600,00</span>
+<span class="text-xs font-label text-secondary font-medium">120 BDRs</span>
+</div>
+</div>
+<div class="space-y-2 mb-4 text-xs font-body">
+<div class="flex items-center justify-between text-on-surface-variant py-1 border-b border-surface-bright/20">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">sync_alt</span>
+              Última Entrada (Aporte)
+            </span>
+<span class="font-label font-medium text-on-surface tabular-nums">+ R$ 0,00</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+              Última Atualização
+            </span>
+<span class="font-label text-on-surface-variant text-[11px]">28/08/2026</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 3 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+5,35%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 12 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+29,40%</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-bright/20 flex items-center justify-between">
+<span class="text-[11px] font-body text-outline">Dividend Yield: 0,72% a.a.</span>
+<button class="flex items-center gap-1 text-xs font-headline font-semibold text-primary hover:text-primary-fixed transition-colors" onclick="openHistoryDrawer('Apple Inc. (AAPL34)', 'BDR', 'R$ 8.600,00', 'Indeterminado')">
+<span>Ver histórico</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 8: LCI Caixa Econômica 94% CDI -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-container hover:bg-surface-container-high/90 transition-all duration-200 shadow-sm group">
+<div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-md bg-secondary/10 text-secondary font-label text-[10px] font-semibold uppercase">LCI / Isento IR</span>
+<span class="flex items-center gap-1 text-[11px] font-label font-medium text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Ativo
+              </span>
+</div>
+<h3 class="font-headline font-semibold text-base text-on-surface truncate group-hover:text-primary transition-colors">LCI Caixa 94% CDI</h3>
+<span class="font-body text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">event</span>
+              Vencimento: 10/11/2027
+            </span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col gap-1 mb-4">
+<span class="font-label text-[11px] text-on-surface-variant uppercase tracking-wider">Posição Atual</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline text-2xl font-bold text-on-surface tabular-nums">R$ 7.000,00</span>
+<span class="text-xs font-label text-secondary font-medium">Líquido de Imposto</span>
+</div>
+</div>
+<div class="space-y-2 mb-4 text-xs font-body">
+<div class="flex items-center justify-between text-on-surface-variant py-1 border-b border-surface-bright/20">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">sync_alt</span>
+              Última Entrada (Aporte)
+            </span>
+<span class="font-label font-medium text-on-surface tabular-nums">+ R$ 0,00</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+              Última Atualização
+            </span>
+<span class="font-label text-on-surface-variant text-[11px]">15/08/2026</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 3 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+2,72%</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-0.5">
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Rend. 12 Meses</span>
+<span class="font-label font-bold text-xs text-secondary tabular-nums">+11,15%</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-surface-bright/20 flex items-center justify-between">
+<span class="text-[11px] font-body text-outline">Isento de IR</span>
+<button class="flex items-center gap-1 text-xs font-headline font-semibold text-primary hover:text-primary-fixed transition-colors" onclick="openHistoryDrawer('LCI Caixa 94% CDI', 'Renda Fixa', 'R$ 7.000,00', '10/11/2027')">
+<span>Ver histórico</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- MODAL 1: CRIAR NOVAS ENTRADAS EM LOTE (Overlay) -->
+<div class="fixed inset-0 z-50 hidden bg-surface-container-lowest/85 backdrop-blur-md items-center justify-center p-4 sm:p-6 overflow-y-auto" id="batchEntryModal">
+<div class="relative w-full max-w-5xl rounded-2xl bg-surface-container-low border border-surface-bright/30 shadow-[0_20px_50px_rgba(0,0,0,0.7)] flex flex-col max-h-[92vh] overflow-hidden animate-fadeIn">
+<!-- Modal Header -->
+<div class="p-6 bg-surface-container flex items-start justify-between border-b border-surface-bright/20">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label text-xs font-semibold">
+              Competência: Setembro / 2026
+            </span>
+<span class="text-xs text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              8 ativos selecionados
+            </span>
+</div>
+<h2 class="font-headline text-xl font-bold text-on-surface">Criar Novas Entradas em Lote</h2>
+<p class="font-body text-xs text-on-surface-variant max-w-2xl">
+            Informe os lançamentos e valores atualizados para a competência selecionada. Todos os investimentos ativos estão listados abaixo.
+          </p>
+</div>
+<button class="p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" onclick="closeBatchModal()">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Informative Notice -->
+<div class="mx-6 mt-4 p-3.5 rounded-xl bg-primary/5 border border-primary/20 flex items-center gap-3 text-xs text-on-surface">
+<span class="material-symbols-outlined text-[20px] text-primary shrink-0">info</span>
+<span>
+          Preencha obrigatoriamente o campo <strong class="text-primary font-semibold">"Valor Atual"</strong> de cada ativo. A coluna <strong class="text-secondary font-semibold">"Provento"</strong> só fica habilitada para investimentos com política de distribuição de proventos (FIIs e Ações com provento apurado).
+        </span>
+</div>
+<!-- Scrollable Batch Table -->
+<div class="flex-1 overflow-x-auto p-6">
+<table class="w-full text-left border-collapse min-w-[760px]">
+<thead>
+<tr class="border-b border-surface-bright/30 text-[11px] font-label uppercase text-on-surface-variant">
+<th class="pb-3 font-semibold pl-2">1. Nome do Investimento</th>
+<th class="pb-3 font-semibold px-3 w-40">2. Adicionado (R$)</th>
+<th class="pb-3 font-semibold px-3 w-40">3. Removido (R$)</th>
+<th class="pb-3 font-semibold px-3 w-44">
+                4. Valor Atual (R$) <span class="text-error font-bold">*</span>
+</th>
+<th class="pb-3 font-semibold pr-2 pl-3 w-44">5. Provento (R$)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-bright/20 text-xs font-body">
+<!-- Row 1: Tesouro IPCA+ 2029 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 pl-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary text-[15px]">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+</div>
+<div>
+<span class="font-medium text-on-surface block">Tesouro IPCA+ 2029</span>
+<span class="text-[10px] font-label text-outline uppercase">Renda Fixa</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="2.200,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container-high rounded-lg px-2.5 py-1.5 text-xs text-primary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-primary/30" required="" type="text" value="28.450,00">
+</td>
+<td class="py-3 pr-2 pl-3">
+<span class="px-2 py-1 rounded bg-surface-container text-[11px] font-label text-outline block text-center">Sem proventos</span>
+</td>
+</tr>
+<!-- Row 2: HGLG11 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 pl-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary text-[15px]">
+<span class="material-symbols-outlined text-[16px]">domain</span>
+</div>
+<div>
+<span class="font-medium text-on-surface block">CSHG Logística (HGLG11)</span>
+<span class="text-[10px] font-label text-secondary uppercase">FII Logístico</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="1.630,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container-high rounded-lg px-2.5 py-1.5 text-xs text-primary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-primary/30" required="" type="text" value="34.120,00">
+</td>
+<td class="py-3 pr-2 pl-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-secondary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-secondary border border-secondary/40" type="text" value="231,00">
+</td>
+</tr>
+<!-- Row 3: BBAS3 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 pl-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary text-[15px]">
+<span class="material-symbols-outlined text-[16px]">show_chart</span>
+</div>
+<div>
+<span class="font-medium text-on-surface block">Banco do Brasil (BBAS3)</span>
+<span class="text-[10px] font-label text-outline uppercase">Ações B3</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container-high rounded-lg px-2.5 py-1.5 text-xs text-primary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-primary/30" required="" type="text" value="22.800,00">
+</td>
+<td class="py-3 pr-2 pl-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-secondary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-secondary border border-secondary/40" type="text" value="120,30">
+</td>
+</tr>
+<!-- Row 4: KNCR11 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 pl-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary text-[15px]">
+<span class="material-symbols-outlined text-[16px]">corporate_fare</span>
+</div>
+<div>
+<span class="font-medium text-on-surface block">Kinea Rendimentos (KNCR11)</span>
+<span class="text-[10px] font-label text-secondary uppercase">FII Papel</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="515,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container-high rounded-lg px-2.5 py-1.5 text-xs text-primary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-primary/30" required="" type="text" value="15.600,00">
+</td>
+<td class="py-3 pr-2 pl-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-secondary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-secondary border border-secondary/40" type="text" value="149,20">
+</td>
+</tr>
+<!-- Row 5: Bitcoin (BTC) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 pl-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-tertiary text-[15px]">
+<span class="material-symbols-outlined text-[16px]">currency_bitcoin</span>
+</div>
+<div>
+<span class="font-medium text-on-surface block">Bitcoin (BTC)</span>
+<span class="text-[10px] font-label text-outline uppercase">Cripto</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="600,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container-high rounded-lg px-2.5 py-1.5 text-xs text-primary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-primary/30" required="" type="text" value="19.350,00">
+</td>
+<td class="py-3 pr-2 pl-3">
+<span class="px-2 py-1 rounded bg-surface-container text-[11px] font-label text-outline block text-center">Sem proventos</span>
+</td>
+</tr>
+<!-- Row 6: CDB Banco Inter -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 pl-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary text-[15px]">
+<span class="material-symbols-outlined text-[16px]">credit_card</span>
+</div>
+<div>
+<span class="font-medium text-on-surface block">CDB Banco Inter 110%</span>
+<span class="text-[10px] font-label text-outline uppercase">Renda Fixa</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="500,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container-high rounded-lg px-2.5 py-1.5 text-xs text-primary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-primary/30" required="" type="text" value="16.500,00">
+</td>
+<td class="py-3 pr-2 pl-3">
+<span class="px-2 py-1 rounded bg-surface-container text-[11px] font-label text-outline block text-center">Sem proventos</span>
+</td>
+</tr>
+<!-- Row 7: AAPL34 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 pl-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-primary-fixed text-[15px]">
+<span class="material-symbols-outlined text-[16px]">public</span>
+</div>
+<div>
+<span class="font-medium text-on-surface block">Apple Inc. (AAPL34)</span>
+<span class="text-[10px] font-label text-outline uppercase">BDR</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container-high rounded-lg px-2.5 py-1.5 text-xs text-primary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-primary/30" required="" type="text" value="8.600,00">
+</td>
+<td class="py-3 pr-2 pl-3">
+<span class="px-2 py-1 rounded bg-surface-container text-[11px] font-label text-outline block text-center">Sem proventos</span>
+</td>
+</tr>
+<!-- Row 8: LCI Caixa -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 pl-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary text-[15px]">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+</div>
+<div>
+<span class="font-medium text-on-surface block">LCI Caixa 94% CDI</span>
+<span class="text-[10px] font-label text-outline uppercase">LCI Isento</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container rounded-lg px-2.5 py-1.5 text-xs text-on-surface-variant font-label tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-surface-bright/30" placeholder="0,00" type="text" value="0,00">
+</td>
+<td class="py-3 px-3">
+<input class="w-full bg-surface-container-high rounded-lg px-2.5 py-1.5 text-xs text-primary font-label font-semibold tabular-nums focus:outline-none focus:ring-1 focus:ring-primary border border-primary/30" required="" type="text" value="7.000,00">
+</td>
+<td class="py-3 pr-2 pl-3">
+<span class="px-2 py-1 rounded bg-surface-container text-[11px] font-label text-outline block text-center">Sem proventos</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Modal Bottom Validation & Actions -->
+<div class="p-6 bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-surface-bright/20">
+<!-- Progress Indicator -->
+<div class="flex flex-col gap-1.5 w-full sm:w-80">
+<div class="flex items-center justify-between text-xs font-label">
+<span class="text-on-surface-variant">Status do preenchimento</span>
+<span class="text-secondary font-semibold">8 de 8 obrigatórios preenchidos</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-300" style="width: 100%"></div>
+</div>
+</div>
+<!-- Action CTAs -->
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="px-4 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface text-xs font-medium transition-colors" onclick="closeBatchModal()">
+            Cancelar
+          </button>
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-secondary-container to-secondary text-on-secondary font-headline font-semibold text-xs shadow-[0_4px_16px_rgba(78,222,163,0.3)] hover:brightness-105 active:scale-[0.98] transition-all" onclick="saveBatchEntries()">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Salvar todas as entradas (8)</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL 2 / DRAWER: HISTÓRICO DO ATIVO (Gaveta lateral animada) -->
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm justify-end flex" id="historyDrawer">
+<div class="w-full max-w-xl h-full bg-surface-container border-l border-surface-bright/30 p-6 flex flex-col justify-between overflow-y-auto animate-slideLeft">
+<!-- Drawer Top -->
+<div class="flex flex-col gap-5">
+<!-- Header -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label text-[10px] font-semibold uppercase w-fit" id="drawerCategory">FIIs</span>
+<h2 class="font-headline text-xl font-bold text-on-surface" id="drawerTitle">CSHG Logística (HGLG11)</h2>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant font-label">
+<span>Posição: <strong class="text-on-surface" id="drawerPosition">R$ 34.120,00</strong></span>
+<span>•</span>
+<span id="drawerMaturity">Vencimento: Indeterminado</span>
+</div>
+</div>
+<button class="p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" onclick="closeHistoryDrawer()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Action -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low border border-surface-bright/20">
+<div class="flex flex-col">
+<span class="font-headline font-semibold text-xs text-on-surface">Adicionar Lançamento Individual</span>
+<span class="font-body text-[11px] text-on-surface-variant">Registre um novo aporte ou ajuste nesta posição</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-primary/15 text-primary hover:bg-primary/25 font-headline font-semibold text-xs transition-colors flex items-center gap-1.5" onclick="alert('Lançamento avulso registrado com sucesso!')">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Adicionar entrada</span>
+</button>
+</div>
+<!-- Historical Timeline Table -->
+<div class="flex flex-col gap-2 mt-2">
+<span class="font-label text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Histórico Cronológico de Entradas</span>
+<div class="space-y-3">
+<!-- Timeline Item 1 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-surface-bright/20 flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs font-label">
+<span class="font-bold text-primary">Competência 09/2026 (Atual)</span>
+<span class="text-secondary font-semibold">+ R$ 231,00 proventos</span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-[11px] font-body text-on-surface-variant">
+<div>
+<span class="block text-outline text-[10px]">Aporte</span>
+<span class="font-label font-medium text-on-surface">R$ 1.630,00</span>
+</div>
+<div>
+<span class="block text-outline text-[10px]">Resgate</span>
+<span class="font-label font-medium text-on-surface">R$ 0,00</span>
+</div>
+<div>
+<span class="block text-outline text-[10px]">Fechamento</span>
+<span class="font-label font-bold text-on-surface">R$ 34.120,00</span>
+</div>
+</div>
+<div class="text-[11px] font-label text-secondary flex items-center gap-1 pt-1 border-t border-surface-bright/20">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>Rendimento apurado: +1,45% (+ R$ 488,00)</span>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-surface-bright/20 flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs font-label">
+<span class="font-bold text-on-surface">Competência 08/2026</span>
+<span class="text-secondary font-semibold">+ R$ 225,50 proventos</span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-[11px] font-body text-on-surface-variant">
+<div>
+<span class="block text-outline text-[10px]">Aporte</span>
+<span class="font-label font-medium text-on-surface">R$ 1.600,00</span>
+</div>
+<div>
+<span class="block text-outline text-[10px]">Resgate</span>
+<span class="font-label font-medium text-on-surface">R$ 0,00</span>
+</div>
+<div>
+<span class="block text-outline text-[10px]">Fechamento</span>
+<span class="font-label font-bold text-on-surface">R$ 32.002,00</span>
+</div>
+</div>
+<div class="text-[11px] font-label text-secondary flex items-center gap-1 pt-1 border-t border-surface-bright/20">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>Rendimento apurado: +1,28% (+ R$ 406,00)</span>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-surface-bright/20 flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs font-label">
+<span class="font-bold text-on-surface">Competência 07/2026</span>
+<span class="text-secondary font-semibold">+ R$ 218,00 proventos</span>
+</div>
+<div class="grid grid-cols-3 gap-2 text-[11px] font-body text-on-surface-variant">
+<div>
+<span class="block text-outline text-[10px]">Aporte</span>
+<span class="font-label font-medium text-on-surface">R$ 0,00</span>
+</div>
+<div>
+<span class="block text-outline text-[10px]">Resgate</span>
+<span class="font-label font-medium text-on-surface">R$ 0,00</span>
+</div>
+<div>
+<span class="block text-outline text-[10px]">Fechamento</span>
+<span class="font-label font-bold text-on-surface">R$ 30.176,50</span>
+</div>
+</div>
+<div class="text-[11px] font-label text-secondary flex items-center gap-1 pt-1 border-t border-surface-bright/20">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>Rendimento apurado: +1,38% (+ R$ 412,00)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Bottom -->
+<div class="pt-6 border-t border-surface-bright/20 flex items-center justify-between mt-6">
+<button class="px-4 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-medium transition-colors" onclick="closeHistoryDrawer()">
+          Fechar
+        </button>
+<button class="flex items-center gap-1.5 text-xs text-primary font-headline font-semibold hover:underline" onclick="alert('Exportando histórico deste ativo em XLSX / PDF...')">
+<span class="material-symbols-outlined text-[17px]">download</span>
+<span>Exportar histórico</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Client-Side Vanilla JS Controllers -->
+<script>
+    function openBatchModal() {
+      const modal = document.getElementById('batchEntryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBatchModal() {
+      const modal = document.getElementById('batchEntryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveBatchEntries() {
+      alert('Sucesso! Todas as 8 entradas de investimentos foram salvas e sincronizadas.');
+      closeBatchModal();
+    }
+
+    function openHistoryDrawer(title, category, position, maturity) {
+      document.getElementById('drawerTitle').innerText = title;
+      document.getElementById('drawerCategory').innerText = category;
+      document.getElementById('drawerPosition').innerText = position;
+      document.getElementById('drawerMaturity').innerText = 'Vencimento: ' + maturity;
+
+      const drawer = document.getElementById('historyDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeHistoryDrawer() {
+      const drawer = document.getElementById('historyDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function openNewAssetModal() {
+      alert('Abrindo formulário de cadastro de novo investimento...');
+    }
+  </script>
+</div></main></div>
+
+</body></html>

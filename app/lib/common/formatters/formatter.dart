@@ -13,6 +13,10 @@ class Formatter {
 
   static String percent(double number) => Formatter.number(number * 100);
 
+  static String signedValue(double amount) => amount < 0
+      ? "-${Formatter.value(amount.abs())}"
+      : "+${Formatter.value(amount)}";
+
   static String relation(double relativePercentagem) {
     var v = relativePercentagem * 100;
 

@@ -49,6 +49,26 @@ void main() {
     await db.close();
   });
 
+  test("cria as tabelas do módulo de investimentos", () async {
+    final provider = _FileDBProvider(p.join(tempDir.path, 'myDb.db'));
+
+    final db = await provider.database;
+
+    final tables = await db.rawQuery(
+      "SELECT name FROM sqlite_master WHERE type = 'table'",
+    );
+    expect(
+      tables.map((table) => table['name']),
+      containsAll([
+        'investment_categories',
+        'investment_assets',
+        'investment_entries',
+      ]),
+    );
+
+    await db.close();
+  });
+
   test("atualiza a versão de um banco cujo esquema já está aplicado", () async {
     final dbPath = p.join(tempDir.path, 'myDb.db');
     final drifted = _FileDBProvider(dbPath);

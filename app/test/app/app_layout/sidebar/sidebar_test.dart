@@ -50,6 +50,16 @@ void main() {
                       const Text('Página: Relatório do Mês'),
                 ),
                 GoRoute(
+                  path: '/investments-report',
+                  builder: (context, state) =>
+                      const Text('Página: Relatório de Investimentos'),
+                ),
+                GoRoute(
+                  path: '/investments-control',
+                  builder: (context, state) =>
+                      const Text('Página: Controle de Investimentos'),
+                ),
+                GoRoute(
                   path: '/identifications',
                   builder: (context, state) => TextButton(
                     onPressed: () => context.pop(),
@@ -76,6 +86,92 @@ void main() {
 
       expect(find.byType(OpenSidebar), findsOneWidget);
       expect(find.byType(ClosedSidebar), findsNothing);
+    });
+
+    testWidgets('Should show the requested navigation order and sections',
+        (tester) async {
+      tester.view
+        ..physicalSize = const Size(1200, 1400)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(buildApp());
+
+      const expectedOrder = [
+        'Home',
+        'Contabilidade',
+        'Relatório do mês',
+        'Relatório anual',
+        'Prestação de contas',
+        'Identificações',
+        'Investimentos',
+        'Relatório de Investimentos',
+        'Controle de Investimentos',
+        'Configurações',
+      ];
+      final visibleLabels = tester
+          .widgetList<Text>(
+            find.descendant(
+              of: find.byType(Drawer),
+              matching: find.byType(Text),
+            ),
+          )
+          .map((text) => text.data)
+          .where((label) => expectedOrder.contains(label))
+          .toList();
+
+      expect(visibleLabels, expectedOrder);
+      expect(find.byType(ListTile), findsNWidgets(8));
+      expect(find.byType(Divider), findsNWidgets(2));
+      final openNavigationList = find.descendant(
+        of: find.byType(OpenSidebar),
+        matching: find.byType(ListView),
+      );
+      expect(
+        find.descendant(
+          of: openNavigationList,
+          matching: find.text('Configurações'),
+        ),
+        findsNothing,
+      );
+      final settingsTile = find.ancestor(
+        of: find.text('Configurações'),
+        matching: find.byType(ListTile),
+      );
+      expect(
+        tester.getRect(settingsTile).center.dy,
+        closeTo(
+          tester.getRect(find.byKey(const Key('toggle-sidebar'))).center.dy,
+          1,
+        ),
+      );
+
+      await tester.tap(find.text('Contabilidade'));
+      await tester.pumpAndSettle();
+      expect(find.text('Página: Home'), findsOneWidget);
+
+      await tester.tap(find.text('Investimentos'));
+      await tester.pumpAndSettle();
+      expect(find.text('Página: Home'), findsOneWidget);
+
+      await tapToggleSidebarBtn(tester);
+      final closedNavigationList = find.descendant(
+        of: find.byType(ClosedSidebar),
+        matching: find.byType(ListView),
+      );
+      expect(
+        find.descendant(
+          of: closedNavigationList,
+          matching: find.text('Configurações'),
+        ),
+        findsNothing,
+      );
+      expect(find.byType(Divider), findsNWidgets(3));
+      expect(
+        tester.getRect(find.byTooltip('Configurações')).bottom,
+        lessThan(tester.getRect(find.byKey(const Key('toggle-sidebar'))).top),
+      );
     });
 
     testWidgets('Should persist the collapsed state between sessions',
@@ -162,6 +258,12 @@ void main() {
     });
 
     testWidgets('Should navigate to the identifications page', (tester) async {
+      tester.view
+        ..physicalSize = const Size(1200, 1400)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       await tester.pumpWidget(buildApp());
 
       await tester.tap(find.text('Identificações'));
@@ -170,8 +272,32 @@ void main() {
       expect(find.text('Página: Identificações'), findsOneWidget);
     });
 
+    testWidgets('Should navigate to the investments pages', (tester) async {
+      tester.view
+        ..physicalSize = const Size(1200, 1400)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(buildApp());
+
+      await tester.tap(find.text('Relatório de Investimentos'));
+      await tester.pumpAndSettle();
+      expect(find.text('Página: Relatório de Investimentos'), findsOneWidget);
+
+      await tester.tap(find.text('Controle de Investimentos'));
+      await tester.pumpAndSettle();
+      expect(find.text('Página: Controle de Investimentos'), findsOneWidget);
+    });
+
     testWidgets('Should update selected menu item after external navigation',
         (tester) async {
+      tester.view
+        ..physicalSize = const Size(1200, 1400)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       await tester.pumpWidget(buildApp());
 
       await tester.tap(find.text('Prestação de contas'));
@@ -179,15 +305,23 @@ void main() {
       await tester.tap(find.text('Abrir identificações pelo modal'));
       await tester.pumpAndSettle();
 
-      final identificationTile =
-          tester.widget<ListTile>(find.byType(ListTile).at(4));
+      final identificationTile = tester.widget<ListTile>(
+        find.ancestor(
+          of: find.text('Identificações'),
+          matching: find.byType(ListTile),
+        ),
+      );
       expect(identificationTile.selected, true);
 
       await tester.tap(find.text('Página: Identificações'));
       await tester.pumpAndSettle();
 
-      final accountabilityTile =
-          tester.widget<ListTile>(find.byType(ListTile).at(3));
+      final accountabilityTile = tester.widget<ListTile>(
+        find.ancestor(
+          of: find.text('Prestação de contas'),
+          matching: find.byType(ListTile),
+        ),
+      );
       expect(accountabilityTile.selected, true);
     });
 
@@ -229,6 +363,7 @@ void main() {
 
       expect(find.byTooltip('Home'), findsOneWidget);
       expect(find.byTooltip('Identificações'), findsOneWidget);
+      expect(find.byTooltip('Configurações'), findsOneWidget);
       expect(find.bySemanticsLabel(sidebarNavigationLabel), findsOneWidget);
       expect(
         tester.getSemantics(find.bySemanticsLabel('Identificações')),
@@ -244,13 +379,39 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('Should show collapsed tooltips beside their icons',
+        (tester) async {
+      tester.view
+        ..physicalSize = const Size(1200, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(buildApp());
+      await tapToggleSidebarBtn(tester);
+
+      final tooltip = find.byTooltip('Home');
+      tester.state<TooltipState>(tooltip).ensureTooltipVisible();
+      await tester.pumpAndSettle();
+
+      final tooltipTargetBounds = tester.getRect(tooltip);
+      final tooltipBounds = tester.getRect(find.text('Home'));
+      expect(tooltipBounds.left, greaterThan(tooltipTargetBounds.right));
+    });
+
     testWidgets('Should expose accessible labels when expanded',
         (tester) async {
+      tester.view
+        ..physicalSize = const Size(1200, 1400)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       await tester.pumpWidget(buildApp());
 
       final handle = tester.ensureSemantics();
 
-      expect(find.byTooltip('Relatório do mês'), findsOneWidget);
+      expect(find.byTooltip('Relatório do mês'), findsNothing);
       expect(
         tester.getSemantics(find.bySemanticsLabel('Relatório do mês')),
         matchesSemantics(

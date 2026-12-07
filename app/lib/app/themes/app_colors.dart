@@ -17,6 +17,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color modalFieldBorder;
   final Color modalFocusedFieldBorder;
   final Color chartNeutralBackground;
+  final Color chartGridLine;
+  final Color chartAxisLine;
+  final List<Color> investmentSeries;
   final Color positiveComparisonBackground;
   final Color positiveComparisonText;
   final Color neutralComparisonBackground;
@@ -40,6 +43,9 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.modalFieldBorder,
     required this.modalFocusedFieldBorder,
     required this.chartNeutralBackground,
+    required this.chartGridLine,
+    required this.chartAxisLine,
+    required this.investmentSeries,
     this.positiveComparisonBackground = const Color(0xFF122622),
     this.positiveComparisonText = const Color(0xFF43C67C),
     this.neutralComparisonBackground = const Color(0xFF232428),
@@ -65,6 +71,9 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? modalFieldBorder,
     Color? modalFocusedFieldBorder,
     Color? chartNeutralBackground,
+    Color? chartGridLine,
+    Color? chartAxisLine,
+    List<Color>? investmentSeries,
     Color? positiveComparisonBackground,
     Color? positiveComparisonText,
     Color? neutralComparisonBackground,
@@ -94,6 +103,9 @@ class AppColors extends ThemeExtension<AppColors> {
           modalFocusedFieldBorder ?? this.modalFocusedFieldBorder,
       chartNeutralBackground:
           chartNeutralBackground ?? this.chartNeutralBackground,
+      chartGridLine: chartGridLine ?? this.chartGridLine,
+      chartAxisLine: chartAxisLine ?? this.chartAxisLine,
+      investmentSeries: investmentSeries ?? this.investmentSeries,
       positiveComparisonBackground:
           positiveComparisonBackground ?? this.positiveComparisonBackground,
       positiveComparisonText:
@@ -134,6 +146,10 @@ class AppColors extends ThemeExtension<AppColors> {
           Color.lerp(modalFocusedFieldBorder, other.modalFocusedFieldBorder, t)!,
       chartNeutralBackground:
           Color.lerp(chartNeutralBackground, other.chartNeutralBackground, t)!,
+      chartGridLine: Color.lerp(chartGridLine, other.chartGridLine, t)!,
+      chartAxisLine: Color.lerp(chartAxisLine, other.chartAxisLine, t)!,
+      investmentSeries:
+          _lerpColors(investmentSeries, other.investmentSeries, t),
       positiveComparisonBackground: Color.lerp(
           positiveComparisonBackground, other.positiveComparisonBackground, t)!,
       positiveComparisonText:
@@ -148,6 +164,25 @@ class AppColors extends ThemeExtension<AppColors> {
           Color.lerp(negativeComparisonText, other.negativeComparisonText, t)!,
     );
   }
+
+  static List<Color> _lerpColors(List<Color> from, List<Color> to, double t) {
+    final length = from.length < to.length ? from.length : to.length;
+    return List<Color>.generate(
+      length,
+      (index) => Color.lerp(from[index], to[index], t)!,
+    );
+  }
+
+  static const List<Color> defaultInvestmentSeries = [
+    Color(0xFF38BDF8),
+    Color(0xFF4EDEA3),
+    Color(0xFFA78BFA),
+    Color(0xFFFBBF24),
+    Color(0xFFFB7185),
+    Color(0xFF22D3EE),
+    Color(0xFFF472B6),
+    Color(0xFF84CC16),
+  ];
 
   static const AppColors fallback = AppColors(
     positiveYield: Color(0xFF4EDEA3),
@@ -165,6 +200,9 @@ class AppColors extends ThemeExtension<AppColors> {
     modalFieldBorder: Color(0xFF272D36),
     modalFocusedFieldBorder: Color(0xFF3A424C),
     chartNeutralBackground: Color(0xFF616161),
+    chartGridLine: Color(0x1AFFFFFF),
+    chartAxisLine: Color(0x33FFFFFF),
+    investmentSeries: defaultInvestmentSeries,
   );
 }
 

@@ -49,6 +49,10 @@ import 'package:biluca_financas/integrations/google_drive/file_backup_record_sto
 import 'package:biluca_financas/integrations/google_drive/google_drive_backup_service.dart';
 import 'package:biluca_financas/integrations/google_drive/google_drive_connector.dart';
 import 'package:biluca_financas/integrations/google_drive/google_oauth_credentials.dart';
+import 'package:biluca_financas/core/investments/bloc/investments_control_bloc.dart';
+import 'package:biluca_financas/core/investments/bloc/investments_report_bloc.dart';
+import 'package:biluca_financas/core/investments/services/investments_repo.dart';
+import 'package:biluca_financas/integrations/sqlite/sqlite_investments_repo.dart';
 import 'package:biluca_financas/integrations/sqlite/sqlite_accountability_repo.dart';
 import 'package:biluca_financas/integrations/sqlite/sqlite_accountability_month_service.dart';
 import 'package:biluca_financas/integrations/sqlite/sqlite_accountability_import_service.dart';
@@ -124,6 +128,22 @@ Future<void> setup() async {
       db: getIt<Database>(),
       start: start,
       end: end,
+    ),
+  );
+
+  getIt.registerFactory<InvestmentsRepo>(
+    () => SQLiteInvestmentsRepo(getIt<Database>()),
+  );
+  getIt.registerFactory<InvestmentsControlBloc>(
+    () => InvestmentsControlBloc(
+      repo: getIt<InvestmentsRepo>(),
+      log: getIt<LoggerManager>().instance('InvestmentsControlBloc'),
+    ),
+  );
+  getIt.registerFactory<InvestmentsReportBloc>(
+    () => InvestmentsReportBloc(
+      repo: getIt<InvestmentsRepo>(),
+      log: getIt<LoggerManager>().instance('InvestmentsReportBloc'),
     ),
   );
 

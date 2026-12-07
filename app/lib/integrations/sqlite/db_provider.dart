@@ -135,7 +135,8 @@ class DBProvider {
       return message.contains("duplicate column name");
     }
 
-    if (statement.startsWith("CREATE TABLE")) {
+    if (statement.startsWith("CREATE TABLE") ||
+        statement.startsWith("CREATE INDEX")) {
       return message.contains("already exists");
     }
 
@@ -202,6 +203,46 @@ class DBProvider {
     ''',
     '''
     ALTER TABLE accountability_identifications ADD COLUMN description_detail TEXT NOT NULL DEFAULT ''
+    ''',
+    '''
+    CREATE TABLE investment_categories (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL UNIQUE
+    )
+    ''',
+    '''
+    CREATE TABLE investment_assets (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      category_id TEXT NOT NULL,
+      maturity TEXT,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      has_income INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      CONSTRAINT fk_investment_category,
+      FOREIGN KEY (category_id)
+      REFERENCES investment_categories(id)
+      ON DELETE RESTRICT
+    )
+    ''',
+    '''
+    CREATE TABLE investment_entries (
+      id TEXT PRIMARY KEY,
+      asset_id TEXT NOT NULL,
+      value REAL NOT NULL,
+      added REAL NOT NULL DEFAULT 0,
+      removed REAL NOT NULL DEFAULT 0,
+      income REAL NOT NULL DEFAULT 0,
+      recorded_at TEXT NOT NULL,
+      CONSTRAINT fk_investment_asset,
+      FOREIGN KEY (asset_id)
+      REFERENCES investment_assets(id)
+      ON DELETE CASCADE
+    )
+    ''',
+    '''
+    CREATE INDEX idx_investment_entries_asset_date
+    ON investment_entries (asset_id, recorded_at)
     '''
   ];
 }

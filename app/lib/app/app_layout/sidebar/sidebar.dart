@@ -19,15 +19,54 @@ class Sidebar extends StatefulWidget {
 class _SidebarState extends State<Sidebar> {
   final List<SidebarPage> _pages = [
     SidebarPage("Home", "/", Icons.home, Colors.purpleAccent),
-    SidebarPage("Relatório do mês", "/monthly-report", Icons.dashboard,
-        Colors.purpleAccent),
-    SidebarPage("Relatório anual", "/yearly-report", Icons.space_dashboard,
-        Colors.blueAccent),
-    SidebarPage("Prestação de contas", "/accountability", Icons.table_view,
-        Colors.lightGreen),
-    SidebarPage("Identificações", "/identifications", Icons.category,
-        Colors.orangeAccent),
-    SidebarPage("Configurações", "/settings", Icons.settings, Colors.blueGrey),
+    SidebarPage(
+      "Relatório do mês",
+      "/monthly-report",
+      Icons.dashboard,
+      Colors.purpleAccent,
+      section: "Contabilidade",
+    ),
+    SidebarPage(
+      "Relatório anual",
+      "/yearly-report",
+      Icons.space_dashboard,
+      Colors.blueAccent,
+      section: "Contabilidade",
+    ),
+    SidebarPage(
+      "Prestação de contas",
+      "/accountability",
+      Icons.table_view,
+      Colors.lightGreen,
+      section: "Contabilidade",
+    ),
+    SidebarPage(
+      "Identificações",
+      "/identifications",
+      Icons.category,
+      Colors.orangeAccent,
+      section: "Contabilidade",
+    ),
+    SidebarPage(
+      "Relatório de Investimentos",
+      "/investments-report",
+      Icons.query_stats,
+      Colors.tealAccent,
+      section: "Investimentos",
+    ),
+    SidebarPage(
+      "Controle de Investimentos",
+      "/investments-control",
+      Icons.savings,
+      Colors.teal,
+      section: "Investimentos",
+    ),
+    SidebarPage(
+      "Configurações",
+      "/settings",
+      Icons.settings,
+      Colors.blueGrey,
+    ),
   ];
 
   late final PreferencesService _preferences = GetIt.I<PreferencesService>();
@@ -50,6 +89,8 @@ class _SidebarState extends State<Sidebar> {
   @override
   Widget build(BuildContext context) {
     final selectedPage = _selectedPageForCurrentRoute;
+    final navigationPages = _pages.sublist(0, _pages.length - 1);
+    final pinnedPage = _pages.last;
 
     return Drawer(
       width: isOpen ? 300 : 68,
@@ -64,12 +105,13 @@ class _SidebarState extends State<Sidebar> {
               child: isOpen
                   ? OpenSidebar(
                       appVersion: appVersion,
-                      pages: _pages,
+                      pages: navigationPages,
                       selectedPage: selectedPage,
                       onSelectPage: goToPage,
                     )
                   : ClosedSidebar(
-                      pages: _pages,
+                      pages: navigationPages,
+                      pinnedPage: pinnedPage,
                       selectedPage: selectedPage,
                       onSelectPage: goToPage,
                     ),
@@ -78,9 +120,19 @@ class _SidebarState extends State<Sidebar> {
               mainAxisAlignment:
                   isOpen ? MainAxisAlignment.end : MainAxisAlignment.center,
               children: [
+                if (isOpen)
+                  Expanded(
+                    child: OpenSidebarItem(
+                      page: pinnedPage,
+                      isSelected: selectedPage == _pages.length - 1,
+                      onTap: () => goToPage(_pages.length - 1),
+                    ),
+                  ),
                 IconButton(
                   key: const Key('toggle-sidebar'),
-                  tooltip: isOpen ? "Recolher barra lateral" : "Expandir barra lateral",
+                  tooltip: isOpen
+                      ? "Recolher barra lateral"
+                      : "Expandir barra lateral",
                   icon: Icon(isOpen ? Icons.arrow_left : Icons.arrow_right),
                   onPressed: () {
                     setState(() => isOpen = !isOpen);

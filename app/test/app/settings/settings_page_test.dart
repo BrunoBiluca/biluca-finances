@@ -62,6 +62,12 @@ void main() {
 
   testWidgets('opens the settings page from the sidebar', (tester) async {
     registerBloc();
+    tester.view
+      ..physicalSize = const Size(1200, 1400)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       MaterialApp.router(
         routerConfig: GoRouter(
@@ -90,7 +96,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('settings-page-title')), findsOneWidget);
-    final settingsTile = tester.widget<ListTile>(find.byType(ListTile).at(5));
+    final settingsTile = tester.widget<ListTile>(find.byType(ListTile).at(7));
     expect(settingsTile.selected, isTrue);
   });
 

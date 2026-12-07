@@ -153,7 +153,7 @@ class BilucaLegacyDark extends AppTheme {
         ),
       ),
       scaffoldBackgroundColor: const Color(0xFF000000),
-      extensions: [colors],
+      extensions: [colors, spacing],
     );
   }
 
@@ -174,5 +174,8 @@ class BilucaLegacyDark extends AppTheme {
         modalFieldBorder: Color(0xFF272D36),
         modalFocusedFieldBorder: Color(0xFF3A424C),
         chartNeutralBackground: Color(0xFF616161),
+        chartGridLine: Color(0x1AFFFFFF),
+        chartAxisLine: Color(0x33FFFFFF),
+        investmentSeries: AppColors.defaultInvestmentSeries,
       );
 }
